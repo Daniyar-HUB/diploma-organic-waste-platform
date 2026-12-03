@@ -47,17 +47,6 @@
 ![Context](diagrams/05-c4-context.png)
 ![Container](diagrams/05-c4-container.png)
 
-### 7. Интерфейс
-Figma: [AgroLoop прототипі](https://www.figma.com/design/894BMsJOSag6wq165R3Mju/AgroLoop?node-id=0-1&t=XOblX0DjTJpsA5mf-1)
-
-Дизайн-жүйе: негізгі түс #2E7D32, қою жасыл #1B5E20, ашық жасыл #E8F5E9, қызғылт сары #EF6C00, қызыл #C62828; қаріп Arial; компоненттер: батырма, енгізу өрісі, карточка, мәртебе белгісі.
-
-![01-login](diagrams/ui/01-login.png)
-![02-home](diagrams/ui/02-home.png)
-![03-new-batch](diagrams/ui/03-new-batch.png)
-![04-match](diagrams/ui/04-match.png)
-
-cat >> README.md <<'EOF'
 
 ### 7. Интерфейс
 Figma: [AgroLoop прототипі](https://www.figma.com/design/894BMsJOSag6wq165R3Mju/AgroLoop?node-id=0-1&t=XOblX0DjTJpsA5mf-1)
