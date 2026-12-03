@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="830" viewBox="0 0 1260 830" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="13">
+<defs>
+<marker id="m_open" viewBox="0 0 17 12" refX="12" refY="6" markerWidth="17" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#333" stroke-width="1.4"/></marker>
+<marker id="m_fill" viewBox="0 0 17 12" refX="12" refY="6" markerWidth="17" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L11,6 L0,11 z" fill="#333" stroke="#333"/></marker>
+<marker id="m_tri" viewBox="0 0 17 12" refX="12" refY="6" markerWidth="17" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 z" fill="#fff" stroke="#333" stroke-width="1.4"/></marker>
+<marker id="m_dfill" viewBox="0 0 17 12" refX="16" refY="6" markerWidth="17" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,6 L8,1 L16,6 L8,11 z" fill="#333" stroke="#333"/></marker>
+<marker id="m_dhollow" viewBox="0 0 17 12" refX="16" refY="6" markerWidth="17" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,6 L8,1 L16,6 L8,11 z" fill="#fff" stroke="#333" stroke-width="1.4"/></marker>
+</defs><rect width="100%" height="100%" fill="#fff"/>
+<rect x="200" y="20" width="860" height="790" fill="none" stroke="#333" stroke-width="1.6" stroke-dasharray="8 5" rx="6"/><text x="212.0" y="42.9" text-anchor="start" fill="#111" font-size="14" font-weight="bold">Жүйе: AgroLoop платформасы</text>
+<ellipse cx="630.0" cy="88.0" rx="150.0" ry="28.0" fill="#fff8e1" stroke="#333" stroke-width="1.5"/><text x="630.0" y="92.5" text-anchor="middle" fill="#111" font-size="13">UC01. Тіркелу және жүйеге кіру</text>
+<ellipse cx="400.0" cy="180.0" rx="150.0" ry="28.0" fill="#e8f5e9" stroke="#333" stroke-width="1.5"/><text x="400.0" y="184.6" text-anchor="middle" fill="#111" font-size="13">UC02. Қалдық партиясын жариялау</text>
+<ellipse cx="400.0" cy="272.0" rx="150.0" ry="28.0" fill="#e8f5e9" stroke="#333" stroke-width="1.5"/><text x="400.0" y="268.4" text-anchor="middle" fill="#111" font-size="13">UC03. Санатты және жарамдылық</text><text x="400.0" y="284.7" text-anchor="middle" fill="#111" font-size="13">мерзімін анықтау</text>
+<ellipse cx="400.0" cy="364.0" rx="150.0" ry="28.0" fill="#e8f5e9" stroke="#333" stroke-width="1.5"/><text x="400.0" y="368.6" text-anchor="middle" fill="#111" font-size="13">UC12. Экологиялық есепті көру</text>
+<ellipse cx="400.0" cy="456.0" rx="150.0" ry="28.0" fill="#e8f5e9" stroke="#333" stroke-width="1.5"/><text x="400.0" y="460.6" text-anchor="middle" fill="#111" font-size="13">UC11. Пікір және баға қалдыру</text>
+<ellipse cx="400.0" cy="548.0" rx="150.0" ry="28.0" fill="#e8f5e9" stroke="#333" stroke-width="1.5"/><text x="400.0" y="552.5" text-anchor="middle" fill="#111" font-size="13">UC14. Хабарлама алу</text>
+<ellipse cx="400.0" cy="640.0" rx="150.0" ry="28.0" fill="#e8f5e9" stroke="#333" stroke-width="1.5"/><text x="400.0" y="644.5" text-anchor="middle" fill="#111" font-size="13">UC10. Нақты салмақты түзету</text>
+<ellipse cx="800.0" cy="180.0" rx="150.0" ry="28.0" fill="#e3f2fd" stroke="#333" stroke-width="1.5"/><text x="800.0" y="184.6" text-anchor="middle" fill="#111" font-size="13">UC13. Қолданушыны верификациялау</text>
+<ellipse cx="800.0" cy="272.0" rx="150.0" ry="28.0" fill="#e3f2fd" stroke="#333" stroke-width="1.5"/><text x="800.0" y="276.6" text-anchor="middle" fill="#111" font-size="13">UC04. Партияны модерациялау</text>
+<ellipse cx="800.0" cy="364.0" rx="150.0" ry="28.0" fill="#e3f2fd" stroke="#333" stroke-width="1.5"/><text x="800.0" y="360.4" text-anchor="middle" fill="#111" font-size="13">UC05. Фермерді автоматты</text><text x="800.0" y="376.7" text-anchor="middle" fill="#111" font-size="13">сәйкестендіру</text>
+<ellipse cx="800.0" cy="456.0" rx="150.0" ry="28.0" fill="#e3f2fd" stroke="#333" stroke-width="1.5"/><text x="800.0" y="452.4" text-anchor="middle" fill="#111" font-size="13">UC06. Ұсынысты қабылдау /</text><text x="800.0" y="468.7" text-anchor="middle" fill="#111" font-size="13">қабылдамау</text>
+<ellipse cx="800.0" cy="548.0" rx="150.0" ry="28.0" fill="#e3f2fd" stroke="#333" stroke-width="1.5"/><text x="800.0" y="552.5" text-anchor="middle" fill="#111" font-size="13">UC07. Қабылдау профилін баптау</text>
+<ellipse cx="800.0" cy="640.0" rx="150.0" ry="28.0" fill="#e3f2fd" stroke="#333" stroke-width="1.5"/><text x="800.0" y="644.5" text-anchor="middle" fill="#111" font-size="13">UC08. Тасымал тапсырмасын қабылдау</text>
+<ellipse cx="800.0" cy="732.0" rx="150.0" ry="28.0" fill="#e3f2fd" stroke="#333" stroke-width="1.5"/><text x="800.0" y="728.4" text-anchor="middle" fill="#111" font-size="13">UC09. QR арқылы тиеуді және</text><text x="800.0" y="744.7" text-anchor="middle" fill="#111" font-size="13">жеткізуді растау</text>
+<g stroke="#222" stroke-width="1.8" fill="#fff"><circle cx="90.0" cy="209" r="9"/><path d="M90.0,218 v24 M74.0,226 h32 M90.0,242 l-14,20 M90.0,242 l14,20" fill="none"/></g><text x="90.0" y="282.6" text-anchor="middle" fill="#111" font-size="13" font-weight="bold">Кәсіпорын өкілі</text>
+<g stroke="#222" stroke-width="1.8" fill="#fff"><circle cx="90.0" cy="479" r="9"/><path d="M90.0,488 v24 M74.0,496 h32 M90.0,512 l-14,20 M90.0,512 l14,20" fill="none"/></g><text x="90.0" y="544.4" text-anchor="middle" fill="#111" font-size="13" font-weight="bold">Хабарлама</text><text x="90.0" y="560.7" text-anchor="middle" fill="#111" font-size="13" font-weight="bold">сервисі</text>
+<g stroke="#222" stroke-width="1.8" fill="#fff"><circle cx="1140.0" cy="159" r="9"/><path d="M1140.0,168 v24 M1124.0,176 h32 M1140.0,192 l-14,20 M1140.0,192 l14,20" fill="none"/></g><text x="1140.0" y="232.6" text-anchor="middle" fill="#111" font-size="13" font-weight="bold">Модератор</text>
+<g stroke="#222" stroke-width="1.8" fill="#fff"><circle cx="1140.0" cy="409" r="9"/><path d="M1140.0,418 v24 M1124.0,426 h32 M1140.0,442 l-14,20 M1140.0,442 l14,20" fill="none"/></g><text x="1140.0" y="482.6" text-anchor="middle" fill="#111" font-size="13" font-weight="bold">Фермер</text>
+<g stroke="#222" stroke-width="1.8" fill="#fff"><circle cx="1140.0" cy="609" r="9"/><path d="M1140.0,618 v24 M1124.0,626 h32 M1140.0,642 l-14,20 M1140.0,642 l14,20" fill="none"/></g><text x="1140.0" y="682.5" text-anchor="middle" fill="#111" font-size="13" font-weight="bold">Тасымалдаушы</text>
+<path d="M104.8,200.0 L160.0,88.0 L480.0,88.0" fill="none" stroke="#333" stroke-width="1.4"/>
+<path d="M110.0,215.7 L160.0,180.0 L250.0,180.0" fill="none" stroke="#333" stroke-width="1.4"/>
+<path d="M105.7,260.0 L160.0,364.0 L250.0,364.0" fill="none" stroke="#333" stroke-width="1.4"/>
+<path d="M99.3,260.0 L160.0,456.0 L250.0,456.0" fill="none" stroke="#333" stroke-width="1.4"/>
+<path d="M95.1,260.0 L160.0,640.0 L250.0,640.0" fill="none" stroke="#333" stroke-width="1.4"/>
+<path d="M110.0,513.7 L160.0,548.0 L250.0,548.0" fill="none" stroke="#333" stroke-width="1.4"/>
+<path d="M1120.0,180.0 L1010.0,180.0 L950.0,180.0" fill="none" stroke="#333" stroke-width="1.4"/>
+<path d="M1120.0,194.2 L1010.0,272.0 L950.0,272.0" fill="none" stroke="#333" stroke-width="1.4"/>
+<path d="M1120.0,434.0 L1010.0,456.0 L950.0,456.0" fill="none" stroke="#333" stroke-width="1.4"/>
+<path d="M1120.0,448.2 L1010.0,548.0 L950.0,548.0" fill="none" stroke="#333" stroke-width="1.4"/>
+<path d="M1120.0,631.5 L1010.0,640.0 L950.0,640.0" fill="none" stroke="#333" stroke-width="1.4"/>
+<path d="M1120.0,645.7 L1010.0,732.0 L950.0,732.0" fill="none" stroke="#333" stroke-width="1.4"/>
+<path d="M1140.0,150.0 L1140.0,88.0 L780.0,88.0" fill="none" stroke="#333" stroke-width="1.4"/>
+<path d="M1160.0,430.0 L1215.0,430.0 L1215.0,88.0 L780.0,88.0" fill="none" stroke="#333" stroke-width="1.4"/>
+<path d="M1160.0,630.0 L1240.0,630.0 L1240.0,88.0 L780.0,88.0" fill="none" stroke="#333" stroke-width="1.4"/>
+<path d="M400.0,208.0 L400.0,244.0" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#m_open)"/><rect x="366.3" y="217.0" width="67.4" height="17" fill="#fff" opacity="0.92"/><text x="400.0" y="230.2" text-anchor="middle" fill="#333" font-size="12">«include»</text>
+<path d="M494.5,201.7 L705.5,250.3" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#m_open)"/><rect x="566.3" y="217.0" width="67.4" height="17" fill="#fff" opacity="0.92"/><text x="600.0" y="230.2" text-anchor="middle" fill="#333" font-size="12">«include»</text>
+<path d="M800.0,300.0 L800.0,336.0" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#m_open)"/><rect x="766.3" y="309.0" width="67.4" height="17" fill="#fff" opacity="0.92"/><text x="800.0" y="322.2" text-anchor="middle" fill="#333" font-size="12">«include»</text>
+<path d="M705.5,477.7 L494.5,526.3" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#m_open)"/><rect x="566.3" y="493.0" width="67.4" height="17" fill="#fff" opacity="0.92"/><text x="600.0" y="506.2" text-anchor="middle" fill="#333" font-size="12">«include»</text>
+<path d="M494.5,661.7 L705.5,710.3" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#m_open)"/><rect x="569.6" y="677.0" width="60.8" height="17" fill="#fff" opacity="0.92"/><text x="600.0" y="690.2" text-anchor="middle" fill="#333" font-size="12">«extend»</text>
+</svg>
