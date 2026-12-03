@@ -32,7 +32,7 @@ _(кейін қосылады)_
 _(кейін қосылады)_
 
 ### 3. Activity: Қалдық өтінімін жариялау және қабылдау
-![Activity](docs/diagrams/03-activity.png)
+![Activity](diagrams/03-activity.png)
 
 ### 4. Sequence: Қалдық өтінімін жариялау және қабылдау
-![Sequence](docs/diagrams/04-sequence.png)
+![Sequence](diagrams/04-sequence.png)
