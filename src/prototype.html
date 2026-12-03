@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgroLoop – интерактивті прототип</title>
+<style>
+:root{--g:#2e7d32;--gd:#1b5e20;--gl:#e8f5e9;--o:#ef6c00;--r:#c62828;--t:#222;--m:#757575;--b:#e0e0e0}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#cfd8dc;color:var(--t);display:flex;flex-direction:column;align-items:center;padding:16px}
+.hint{font-size:13px;color:#37474f;margin-bottom:10px;text-align:center}
+.phone{width:390px;height:780px;background:#fff;border-radius:28px;border:8px solid #263238;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.scr{display:none;flex:1;flex-direction:column;overflow:auto}.scr.on{display:flex}
+.top{background:var(--g);color:#fff;padding:14px 16px;font-weight:bold;display:flex;align-items:center;gap:10px}
+.top .back{cursor:pointer;font-size:20px}.body{padding:14px 16px;flex:1}
+.nav{display:flex;border-top:1px solid var(--b)}.nav div{flex:1;text-align:center;padding:9px 0;font-size:12px;color:var(--m);cursor:pointer}.nav .a{color:var(--g);font-weight:bold}
+.btn{background:var(--g);color:#fff;border:0;border-radius:8px;padding:12px;font-size:15px;width:100%;cursor:pointer;margin-top:10px}.btn:hover{background:var(--gd)}
+.btn.sec{background:#fff;color:var(--g);border:2px solid var(--g)}.btn.red{background:var(--r)}
+.card{border:1px solid var(--b);border-radius:10px;padding:12px;margin-bottom:10px;background:#fff}.card.click{cursor:pointer}.card.click:hover{border-color:var(--g)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.m{color:var(--m);font-size:13px}.h{font-size:17px;font-weight:bold;margin:4px 0 10px}
+input,select{width:100%;padding:11px;border:1px solid #bdbdbd;border-radius:8px;font-size:15px;margin:4px 0 10px}label{font-size:13px;color:var(--m)}
+.tag{display:inline-block;padding:3px 9px;border-radius:12px;font-size:12px;font-weight:bold}.ok{background:var(--gl);color:var(--gd)}.warn{background:#fff3e0;color:var(--o)}.bad{background:#ffebee;color:var(--r)}
+.role{display:flex;gap:10px;align-items:center;font-size:16px;padding:14px;cursor:pointer}.role span{font-size:26px}
+.big{font-size:30px;font-weight:bold;color:var(--g)}.stat{flex:1;background:var(--gl);border-radius:10px;padding:12px;text-align:center}
+.map{height:150px;border-radius:10px;background:linear-gradient(135deg,#c8e6c9,#e3f2fd);position:relative;margin-bottom:10px;border:1px solid var(--b)}.pin{position:absolute;font-size:22px}
+.bar{height:8px;background:#eee;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+.tl div{padding:6px 0 6px 18px;border-left:3px solid var(--b);font-size:14px}.tl .d{border-color:var(--g)}
+.legend{display:none;margin-top:14px;font-size:13px}.all .phone{display:none}.all #grid{display:flex}
+#grid{display:none;flex-wrap:wrap;gap:16px;justify-content:center}.all .gi{display:block}
+</style></head><body>
+<div class="hint">AgroLoop прототипі. Негізгі сценарий: <b>Кәсіпорын → партия жариялау → фермер қабылдайды → тасымалдаушы жеткізеді</b>. Барлық экран бірден көру үшін сілтемеге <code>?all</code> қосыңыз.</div>
+<div class="phone" id="phone"></div><div id="grid"></div>
+<script>
+// ---- Дизайн-жүйе: түстер (--g жасыл, --o қызғылт сары, --r қызыл), қаріп Arial, компоненттер: .btn, .card, input, .tag
+const S = {}; // экрандар
+const hdr = (t, back) => `<div class="top">${back ? `<span class="back" onclick="go('${back}')">←</span>` : ''}${t}</div>`;
+const nav = (a) => `<div class="nav">${[['e_home','🏠 Басты'],['e_new','➕ Жариялау'],['e_eco','🌱 Есеп']].map(x => `<div class="${x[0]==a?'a':''}" onclick="go('${x[0]}')">${x[1]}</div>`).join('')}</div>`;
+S.login = () => `${hdr('AgroLoop')}<div class="body"><div class="h">Қош келдіңіз! Рөлді таңдаңыз</div>
+ <div class="card click role" onclick="go('e_home')"><span>🍽️</span>Кәсіпорын өкілі (мейрамхана, асхана)</div>
+ <div class="card click role" onclick="go('f_offers')"><span>🌾</span>Фермер</div>
+ <div class="card click role" onclick="go('d_task')"><span>🚚</span>Тасымалдаушы</div>
+ <div class="card click role" onclick="go('m_check')"><span>🛡️</span>Модератор</div>
+ <label>Email</label><input value="asel@dastarkhan.kz"><label>Құпиясөз</label><input type="password" value="••••••••"></div>`;
+S.e_home = () => `${hdr('Дастархан мейрамханасы')}<div class="body"><div class="row"><div class="stat"><div class="big">138</div><div class="m">кг жіберілді</div></div>&nbsp;<div class="stat"><div class="big">62</div><div class="m">кг CO₂ үнемделді</div></div></div>
+ <div class="h" style="margin-top:14px">Менің партияларым</div>
+ <div class="card click" onclick="go('e_match')"><div class="row"><b>Көкөніс қалдығы, 80 кг</b><span class="tag warn">Іздеуде</span></div><div class="m">Бұзылуға: 26 сағ · Бүгін 10:00</div></div>
+ <div class="card"><div class="row"><b>Көкөніс қалдығы, 60 кг</b><span class="tag ok">Жеткізілді</span></div><div class="m">20.11 · Талғар Фермер Хаус</div></div>
+ <div class="card"><div class="row"><b>Ет-сүйек, 15 кг</b><span class="tag bad">Қабылданбады</span></div><div class="m">Ветеринарлық куәлік жоқ</div></div></div>${nav('e_home')}`;
+S.e_new = () => `${hdr('Жаңа қалдық партиясы','e_home')}<div class="body"><label>Санат</label><select id="cat" onchange="cat()"><option>Көкөніс-жеміс қалдығы</option><option>Нан-тоқаш өнімдері</option><option>Сүт өнімдері (салқын тізбек)</option><option>Піскен тағам қалдығы</option></select>
+ <label>Салмақ, кг</label><input type="number" value="80"><label>Дайын болу уақыты</label><input type="datetime-local" value="2026-12-01T10:00">
+ <div class="card" style="background:var(--gl)"><div class="m">Жарамдылық мерзімі (автоматты)</div><b id="exp">02.12.2026 10:00 (24 сағат)</b></div>
+ <button class="btn" onclick="go('e_match')">Жариялау және фермер іздеу</button></div>${nav('e_new')}`;
+S.e_match = () => `${hdr('Сәйкестендіру нәтижесі','e_home')}<div class="body"><div class="card"><b>Көкөніс қалдығы · 80 кг</b><div class="m">Модерация өтті ✓ · Іздеу аяқталды</div></div><div class="h">Ұсыныстар (ұпай бойынша)</div>
+ <div class="card click" onclick="go('e_status')"><div class="row"><b>Іле биогаз станциясы</b><span class="tag ok">0.81</span></div><div class="m">25 км · келу 11:07 · ★4.6</div><div class="bar"><i style="width:81%"></i></div></div>
+ <div class="card click" onclick="go('e_status')"><div class="row"><b>Қарасай Эко-ферма</b><span class="tag ok">0.75</span></div><div class="m">21 км · келу 11:10 · ★4.9</div><div class="bar"><i style="width:75%"></i></div></div>
+ <div class="card click" onclick="go('e_status')"><div class="row"><b>Талғар Фермер Хаус</b><span class="tag ok">0.74</span></div><div class="m">24 км · келу 11:07 · ★4.8</div><div class="bar"><i style="width:74%"></i></div></div>
+ <div class="m">Ұсыныс үздік фермаға жіберілді. Бас тартса, келесісіне автоматты жіберіледі.</div></div>${nav('e_home')}`;
+S.f_offers = () => `${hdr('Фермер: Талғар Фермер Хаус')}<div class="body"><div class="h">Жаңа ұсыныстар</div>
+ <div class="card click" onclick="go('f_offer')"><div class="row"><b>Көкөніс қалдығы · 80 кг</b><span class="tag warn">Жаңа</span></div><div class="m">Дастархан мейрамханасы · 24 км</div><div class="m">Жауап беру мерзімі: 30 минут</div></div>
+ <div class="card click" onclick="go('f_offer')"><div class="row"><b>Нан-тоқаш · 200 кг</b><span class="tag warn">Жаңа</span></div><div class="m">Алматы нан зауыты · 19 км</div></div>
+ <div class="h" style="margin-top:14px">Қабылдау профилі</div><div class="card m">Санаттар: көкөніс (300 кг/тәулік), нан (200 кг) · Радиус 45 км · 08:00–18:00</div></div>`;
+S.f_offer = () => `${hdr('Ұсыныс туралы','f_offers')}<div class="body"><div class="map"><span class="pin" style="left:20%;top:55%">🍽️</span><span class="pin" style="left:70%;top:25%">🌾</span></div>
+ <div class="card"><b>Көкөніс қалдығы · 80 кг</b><div class="m">Қашықтық 24 км · келу 11:07</div><div class="m">Бұзылуға дейін: 22 сағ 53 мин ✓</div><div class="m">Сыйымдылық: қалды 300 кг ✓ · Қабылдау уақыты ✓</div></div>
+ <button class="btn" onclick="go('f_ok')">Қабылдау</button><button class="btn sec" onclick="go('f_offers')">Бас тарту</button></div>`;
+S.f_ok = () => `${hdr('Расталды')}<div class="body" style="text-align:center"><div style="font-size:70px">✅</div><div class="h">Ұсыныс қабылданды</div><div class="m">Көлік 123KZA05 тағайындалды. Келу уақыты: 11:07</div><button class="btn" onclick="go('d_task')">Тасымалдаушы экранына өту</button></div>`;
+S.d_task = () => `${hdr('Тасымалдаушы: Серік')}<div class="body"><div class="h">Бүгінгі тапсырмалар</div>
+ <div class="card click" onclick="go('d_scan')"><div class="row"><b>№5 · 80 кг көкөніс</b><span class="tag warn">10:00</span></div><div class="m">Абай даңғ. 52 → Талғар Фермер Хаус</div><div class="m">Көлік: 123KZA05 · 24 км</div></div>
+ <div class="card"><div class="row"><b>№7 · 40 кг сүт</b><span class="tag ok">Күтуде</span></div><div class="m">Салқындатқыш керек ✓</div></div><button class="btn" onclick="go('d_scan')">Тапсырманы бастау</button></div>`;
+S.d_scan = () => `${hdr('QR сканерлеу','d_task')}<div class="body" style="text-align:center"><div style="height:200px;background:#263238;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:60px">▣</div>
+ <div class="m" style="margin:10px 0">Кәсіпорынның QR-кодын сканерлеңіз</div><label style="text-align:left;display:block">Нақты салмақ, кг</label><input type="number" value="79"><div class="tag ok">Айырма 1,3% (≤ 10%)</div>
+ <button class="btn" onclick="go('d_done')">Тиеуді растау</button></div>`;
+S.d_done = () => `${hdr('Жеткізу')}<div class="body"><div class="tl"><div class="d">✓ Тапсырма қабылданды</div><div class="d">✓ Қалдық тиелді · 10:05</div><div class="d">✓ Жолда</div><div>Фермерде QR растау</div></div>
+ <button class="btn" onclick="go('e_status')">Фермерге жеткізілді деп растау</button></div>`;
+S.e_status = () => `${hdr('Тапсырыс күйі','e_home')}<div class="body"><div class="card"><b>Көкөніс қалдығы · 79 кг</b><div class="m">Қарасай Эко-ферма</div></div><div class="tl"><div class="d">✓ Жарияланды</div><div class="d">✓ Модерация</div><div class="d">✓ Ферма қабылдады</div><div class="d">✓ Тиелді</div><div class="d">✓ Жеткізілді · 11:07</div></div>
+ <div class="card" style="background:var(--gl);margin-top:10px">🎉 79 кг полигонға түспеді · 35,5 кг CO₂ үнемделді</div>
+ <label>Фермерді бағалаңыз</label><div style="font-size:26px">★★★★★</div><button class="btn" onclick="go('e_eco')">Пікірді жіберу</button></div>${nav('e_home')}`;
+S.e_eco = () => `${hdr('Экологиялық есеп')}<div class="body"><div class="row"><div class="stat"><div class="big">217</div><div class="m">кг қайта пайдаланылды</div></div>&nbsp;<div class="stat"><div class="big">98</div><div class="m">кг CO₂</div></div></div>
+ <div class="h" style="margin-top:14px">Айлар бойынша (кг)</div><div style="display:flex;align-items:flex-end;gap:10px;height:120px">${[40,65,90,120].map((v,i)=>`<div style="flex:1;text-align:center"><div style="background:var(--g);height:${v}px;border-radius:4px 4px 0 0"></div><div class="m">${['Қыр','Қаз','Жел','Ақп'][i]}</div></div>`).join('')}</div>
+ <button class="btn sec">PDF есепті жүктеу</button></div>${nav('e_eco')}`;
+S.m_check = () => `${hdr('Модератор: тексеру')}<div class="body"><div class="h">Тексеруді күтетін партиялар</div>
+ <div class="card"><div class="row"><b>Ет-сүйек қалдығы · 15 кг</b><span class="tag bad">Қауіпті</span></div><div class="m">CoffeeLine (Достық) · куәлік жоқ</div>
+ <div class="row"><button class="btn" style="margin-right:6px">Мақұлдау</button><button class="btn red">Қабылдамау</button></div></div>
+ <div class="card"><div class="row"><b>Сүт өнімдері · 40 кг</b><span class="tag warn">Салқын тізбек</span></div><div class="m">ҚазҰУ асханасы</div></div></div>`;
+// ---- навигация
+const order = ['login','e_home','e_new','e_match','f_offers','f_offer','f_ok','d_task','d_scan','d_done','e_status','e_eco','m_check'];
+function go(id){ document.getElementById('phone').innerHTML = `<div class="scr on">${S[id]()}</div>`; window.scrollTo(0,0); }
+function cat(){ const m={0:'02.12.2026 10:00 (24 сағат)',1:'03.12.2026 10:00 (48 сағат)',2:'01.12.2026 22:00 (12 сағат)',3:'01.12.2026 20:00 (10 сағат)'}; document.getElementById('exp').textContent=m[document.getElementById('cat').selectedIndex]; }
+if (location.search.includes('all')) { document.body.classList.add('all'); document.getElementById('grid').innerHTML = order.map(id => `<div><div class="m" style="text-align:center">${id}</div><div class="phone"><div class="scr on">${S[id]()}</div></div></div>`).join(''); } else go('login');
+</script></body></html>
